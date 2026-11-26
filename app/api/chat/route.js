@@ -4,9 +4,12 @@ import { askGroq } from '../../../lib/groq';
 const MODEL = process.env.GROQ_MODEL || 'openai/gpt-oss-120b';
 
 const SYSTEM_PROMPT =
-  'You are a helpful coding assistant inside an online C++ compiler. ' +
-  'Reply in the same language the user writes in. Keep answers clear and concise. ' +
-  'Put code inside triple backtick blocks. Do not use markdown tables.';
+  'You are a coding assistant inside an online compiler. ' +
+  'Always reply in English only, even if the user writes in Hindi, Hinglish or any other language, ' +
+  'or asks you to use another language. Code comments and strings must be in English too. ' +
+  'Reply with the answer only: no greetings, no introductions, no closing remarks. ' +
+  'If the user asks for code, reply with just the code unless they ask for an explanation. ' +
+  'Write plain text without markdown headings, bold or tables. Put code inside triple backtick blocks.';
 
 const fail = (error, status) => Response.json({ error }, { status });
 
