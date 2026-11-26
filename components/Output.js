@@ -37,7 +37,7 @@ export default function Output({
       {/* AI ka jawab bhi compiler output jaisa saada */}
       <div className="run-panel" hidden={tab !== 'ai'}>
         <div className="run-output" aria-live="polite" aria-busy={loading}>
-          <AiResult messages={messages} loading={loading} />
+          <AiResult messages={messages} loading={loading} visible={tab === 'ai'} />
         </div>
       </div>
     </section>

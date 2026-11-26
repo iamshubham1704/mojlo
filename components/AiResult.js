@@ -1,3 +1,5 @@
+import { useEffect, useRef } from 'react';
+
 // AI ke jawab se markdown ke nishaan hata kar saada text banata hai.
 // Code blocks ke andar kuch nahi badalta (jaise Python ka **).
 function toPlainText(reply) {
@@ -13,12 +15,28 @@ function toPlainText(reply) {
     .join('\n\n');
 }
 
-// Sirf aakhri jawab dikhta hai, sawaal nahi
-export default function AiResult({ messages, loading }) {
-  if (loading) return <div className="run-muted">Running…</div>;
+// Saare jawab ek ke neeche ek dikhte hain, sawaal nahi
+export default function AiResult({ messages, loading, visible }) {
+  const latestRef = useRef(null);
+  const answers = messages.filter((m) => m.role === 'assistant');
 
-  const answer = messages.at(-1);
-  if (answer?.role !== 'assistant') return null;
+  // Naya jawab aane par uski shuruaat tak scroll karo
+  useEffect(() => {
+    if (!visible) return;
+    const box = latestRef.current?.parentElement;
+    const target = loading ? latestRef.current : [...(box?.querySelectorAll('.ai-answer') || [])].at(-1);
+    if (box && target) box.scrollTop += target.getBoundingClientRect().top - box.getBoundingClientRect().top - 12;
+  }, [visible, answers.length, loading]);
 
-  return <pre className={answer.error ? 'run-error' : undefined}>{toPlainText(answer.content)}</pre>;
+  return (
+    <>
+      {answers.map((answer, index) => (
+        <pre key={index} className={answer.error ? 'ai-answer run-error' : 'ai-answer'}>
+          {toPlainText(answer.content)}
+        </pre>
+      ))}
+      {loading && <div className="run-muted">Running…</div>}
+      <div ref={latestRef} />
+    </>
+  );
 }
