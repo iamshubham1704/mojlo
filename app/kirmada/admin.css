@@ -1,0 +1,57 @@
+.admin { flex: 1; min-height: 0; overflow: auto; background: #121316; color: #fff; color-scheme: dark; }
+.admin-inner { max-width: 1100px; margin: 0 auto; padding: 24px 16px 48px; }
+.admin h1 { font-size: 22px; }
+.admin h2 { font-size: 14px; font-weight: 600; }
+.admin-head { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+.admin-head nav { display: flex; gap: 4px; padding: 4px; background: #1a1a19; border: 1px solid #2c2c2a; border-radius: 8px; }
+.admin-head a { padding: 6px 12px; border-radius: 6px; font-size: 13px; color: #c3c2b7; }
+.admin-head a[aria-current] { background: #33332f; color: #fff; }
+.admin .card { padding: 16px; margin-bottom: 12px; background: #1a1a19; border: 1px solid #2c2c2a; border-radius: 10px; }
+.admin .error { color: #ff8f8f; }
+.admin .muted { margin-top: 12px; font-size: 13px; color: #898781; }
+.admin p { margin-top: 8px; font-size: 14px; color: #c3c2b7; }
+.admin ul { list-style: none; }
+.admin .setup { margin-top: 10px; line-height: 28px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+.tiles span { display: block; font-size: 13px; color: #c3c2b7; }
+.tiles strong { display: block; margin-top: 6px; font-size: 32px; font-weight: 600; }
+
+.chart-max { margin-top: 16px; font-size: 11px; color: #898781; }
+.chart { display: flex; gap: 2px; height: 200px; margin-bottom: 28px; border-top: 1px solid #2c2c2a; border-bottom: 1px solid #383835; }
+.chart-col { position: relative; flex: 1; min-width: 0; display: flex; align-items: flex-end; justify-content: center; outline: none; }
+.chart-col:hover, .chart-col:focus-visible { background: rgba(255, 255, 255, .05); }
+.chart-bar { width: 100%; max-width: 24px; background: #3987e5; border-radius: 4px 4px 0 0; }
+.chart-label { position: absolute; top: 100%; left: 50%; transform: translateX(-50%);margin-top: 6px; font-size: 11px; white-space: nowrap; color: #898781; }
+.chart-tip {
+  display: none; position: absolute; top: 8px; left: 100%; z-index: 2; padding: 8px 10px; white-space: nowrap;
+  background: #262624; border: 1px solid #44443f; border-radius: 6px; font-size: 12px; pointer-events: none;
+}
+.chart-tip.left { left: auto; right: 100%; }
+.chart-tip b, .chart-tip span { display: block; }
+.chart-tip span { color: #c3c2b7; }
+.chart-col:hover .chart-tip, .chart-col:focus-visible .chart-tip { display: block; }
+.chart-table { font-size: 13px; color: #c3c2b7; }
+.chart-table summary { cursor: pointer; }
+.chart-table table { width: 100%; margin-top: 8px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.chart-table th, .chart-table td { padding: 4px 0; text-align: right; border-bottom: 1px solid #2c2c2a; }
+.chart-table th:first-child, .chart-table td:first-child { text-align: left; }
+
+.panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 12px; }
+.admin .panels .card { margin: 0; min-width: 0; }
+.panel-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.panel-head span { font-size: 12px; color: #898781; }
+.panels li { position: relative; display: flex; justify-content: space-between; gap: 12px; padding: 6px 8px; margin-bottom: 2px; font-size: 13px; }
+.row-bar { position: absolute; inset: 0 auto 0 0; background: rgba(57, 135, 229, .2); border-radius: 0 4px 4px 0; }
+.row-name { position: relative; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row-value { position: relative; font-variant-numeric: tabular-nums; }
+
+.admin.login { display: flex; align-items: center; justify-content: center; padding: 16px; }
+.admin.login .card { width: 100%; max-width: 320px; margin: 0; padding: 24px; }
+.admin.login h1 { margin-bottom: 16px; text-align: center; }
+.admin.login input {
+  display: block; width: 100%; height: 40px; padding: 0 12px; outline: none; font: inherit; font-size: 14px;
+  background: #121316; color: #fff; border: 1px solid #44443f; border-radius: 6px;
+}
+.admin.login input:focus { border-color: #3987e5; }
+.admin.login button { width: 100%; height: 40px; margin-top: 12px; background: #0556f3; border-radius: 6px; font-weight: 600; }
+.logout { padding: 8px 14px; border: 1px solid #44443f; border-radius: 6px; font-size: 13px; }
